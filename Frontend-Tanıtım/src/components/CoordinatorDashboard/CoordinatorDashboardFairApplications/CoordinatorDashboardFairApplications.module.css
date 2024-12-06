@@ -223,13 +223,13 @@
   flex: 1;
 }
 
-.TourApplicationsTable {
+.FairApplicationsTable {
   width: 100%;
   border-collapse: collapse;
   table-layout: auto;
 }
 
-.TourApplicationsTable th {
+.FairApplicationsTable th {
   background: #f7f7f7;
   font-weight: bold;
   text-align: center; /* Center text horizontally */
@@ -238,7 +238,7 @@
   color: #555555;
 }
 
-.TourApplicationsTable td {
+.FairApplicationsTable td {
   padding: 12px;
   border-bottom: 1px solid #ddd;
   text-align: center; /* Center content horizontally */
