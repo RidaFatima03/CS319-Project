@@ -1,353 +1,265 @@
-/* Dashboard Container */
+/* M/* Main Dashboard Container */
 .dashboardContainer {
-  width: 100%;
-  display: flex; /* Ensure flex layout */
-  height: 100vh;
+  display: flex;
+  height: 100vh; /* Full viewport height */
+  flex-direction: column; /* Stack header and main content */
+  overflow: hidden;
 }
 
 /* Main Content */
 .mainContent {
-  flex: 1;
   display: flex;
+  margin-left: 250px; /* Offset for the fixed sidebar */
   flex-direction: column;
-  padding: 20px;
-  margin-left: 250px; /* Keeps the offset for the sidebar */
-  box-sizing: border-box;
-  background-color: #f8f9fa;
-  overflow-y: auto;
-  width: calc(100% - 250px); /* Stretch to the full width minus sidebar */
+  flex-grow: 1;
+  padding: 0px;
+  background-color: #f5f7fc;
+  overflow-y: auto; /* Enable vertical scrolling */
+  width: calc(100vw - 250px); /* Slightly reduce width */
 }
 
-/* Header */
-.header {
+/* General Container */
+.profileContainer {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 20px;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  width: 100%; /* Take the full width of the main content */
-  max-width: none; /* Remove any maximum width constraints */
-  box-sizing: border-box;
+  gap: 2rem;
+  padding: 2rem;
+  background-color: #f5f7fc;
 }
 
-/* Top Row */
-.headerTopRow {
+/* Profile Header Section */
+.profileHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 16px; /* Rounded corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative; /* For layered content like avatar */
+  overflow: hidden; /* Ensure child elements don't spill out */
 }
 
-.headerTitle {
-  font-size: 24px;
-  font-weight: bold;
-  color: #343a40;
-}
-
-/* User Section */
-.userSection {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-}
-
-.iconButton {
-  background: #ffffff;
-  border: none;
-  border-radius: 50%;
-  padding: 8px;
-  cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  position: relative;
-}
-
-.iconButton:hover {
-  background-color: #f8d7da;
-}
-
-.notificationDot {
+/* Background circles */
+.profileHeader::before {
+  content: '';
   position: absolute;
-  width: 8px;
-  height: 8px;
-  background-color: #dc3545;
-  border-radius: 50%;
-  top: 4px;
-  right: 4px;
-}
-
-
-.userAvatar {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.avatarCircle {
-  width: 40px;
-  height: 40px;
-  background-color: #8a0303;
-  border-radius: 50%;
-}
-
-.userInfoText {
-  display: flex;
-  flex-direction: column;
-}
-
-.userName {
-  font-weight: bold;
-  font-size: 14px;
-  margin: 0;
-  color: #343a40;
-}
-
-
-.userRole {
-  font-size: 12px;
-  margin: 0;
-  color: #6c757d;
-}
-
-/* Bottom Row */
-.headerBottomRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.actions {
-  display: flex;
-  gap: 10px; /* Increased gap for more space between buttons */
-  align-items: center;
-}
-
-/* Search Bar */
-.searchBar {
-  display: flex;
-  align-items: center;
-  background-color: #ffffff;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 10px;
-  width: 300px;
-  position: relative;
-}
-
-.searchIconButton {
-  background: none;
-  border: none;
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  cursor: pointer;
-}
-
-
-.searchIcon {
-  color: #8a0303;
-  font-size: 16px;
-}
-
-.searchBar input {
-  border: none;
-  outline: none;
-  font-size: 14px;
-  padding-left: 35px;
-  flex: 1;
-}
-
-.searchBar input::placeholder {
-  color: #bbb;
-}
-
-.searchBar input:focus {
-  border-color: #8a0303; /* Highlight border on focus */
-}
-
-.dropdown {
-  display: inline-block;
-}
-
-.dropdownButton {
-  background-color: transparent;
-  color: #8a0303;
-  border: 1px solid #8a0303;
-  border-radius: 12px;
-  padding: 10px 20px;
-  font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.dropdownButton:hover {
-  background-color: #fbe8e8;
-}
-
-.dropdownArrow {
-  font-size: 12px;
-}
-
-.removeButton {
-  background-color: #8a0303;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.removeButton:hover {
-  background-color: #6c0101;
-}
-
-
-.addButton {
-  background-color: #8a0303;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.addButton:hover {
-  background-color: #6c0101;
-}
-
-/* Bottom Row */
-.headerBottomRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* Table Container */
-.tableContainer {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-  flex: 1;
-}
-
-/* Fair Applications Table */
-.fairApplicationsTable {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: auto;
-}
-
-.fairApplicationsTable th {
-  background: #f7f7f7;
-  font-weight: bold;
-  text-align: left;
-  padding: 12px;
-  color: #555555;
-}
-
-.fairApplicationsTable td {
-  padding: 12px;
-  border-bottom: 1px solid #ddd;
-}
-
-
-/* Contact Buttons */
-.contactButton {
-  background: #f8d7da;
-  color: #dc3545;
-  border: none;
-  border-radius: 50%;
-  padding: 8px;
-  margin-right: 5px;
-  cursor: pointer;
-}
-
-.contactButton:last-child {
-  margin-right: 0;
-}
-
-/* Checkboxes */
-.checkbox {
-  width: 18px;
-  height: 18px;
-  accent-color: #8a0303;
-  cursor: pointer;
-}
-
-.dropdownMenu {
-  position: absolute;
-  top: 30px;
+  top: 0;
   right: 0;
-  background-color: #ffffff;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  padding: 10px;
-  z-index: 1000;
-}  
-
-.dropdownMenuItem {
-  background: none;
-  border: none;
-  color: #8a0303;
-  font-size: 14px;
-  font-weight: bold;
-  text-align: left;
-  padding: 8px 12px;
-  width: 100%;
-  cursor: pointer;
+  width: 250px;
+  height: 200px;
+  background-color: #0066cc; /* Blue circle */
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+  z-index: 0;
 }
 
-.dropdownMenuItem:hover {
-  background-color: #fbe8e8;
-  border-radius: 8px;
+.profileHeader::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 300px;
+  height: 300px;
+  background-color: #d32f2f; /* Red circle */
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  z-index: 0;
 }
 
-/* Pagination */
-.pagination {
-  margin-top: 20px;
+/* Avatar */
+.profileAvatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #d32f2f;
+  position: relative;
+  z-index: 1; /* Bring above background circles */
+  border: 4px solid #fff; /* White border around the avatar */
+}
+
+/* Profile Details */
+.profileDetails {
+  flex: 1;
+  margin-left: 1.5rem;
+  z-index: 1; /* Ensure it's above the background */
+  color: #333;
+}
+
+.profileName {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333366; /* Dark blue color */
+}
+
+.profileRole {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #777;
+  margin-bottom: 0.5rem;
+}
+
+.profileLocation {
+  font-size: 1rem;
+  color: #999;
   display: flex;
-  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profileContact {
+  z-index: 1; /* Bring contact details above background */
+  text-align: right;
+}
+
+.profileContactItem {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  margin-right: 60px;
+}
+
+.profileContactItem svg {
+  color: #d32f2f; /* Red for icons */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profileHeader {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .profileDetails {
+    margin-left: 0;
+    margin-top: 1rem;
+  }
+
+  .profileContact {
+    text-align: center;
+    margin-top: 1rem;
+  }
+}
+
+/* Contacts and Messages Section */
+.contactAndMessages {
+  display: flex;
+  gap: 2rem;
+  flex-grow: 1; /* Take remaining vertical space */
+}
+
+/* Contacts and Messages Equal Distribution */
+.contacts,
+.messages {
+  flex: 1; /* Take equal width as messages */
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Set a fixed height */
+  overflow: hidden; /* Prevent the container from growing */
+}
+
+.contactSearch,
+.messageSearch {
+  margin-top: 0.5rem;
+}
+
+/* Contacts Section */
+.contactsHeader, 
+.messagesHeader {
+  display: flex;
+  justify-content: space-between;
   align-items: center;
 }
 
-.pageButton {
-  background: #f7f7f7;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  padding: 8px 12px;
-  margin: 0 5px;
-  cursor: pointer;
+.contactList, 
+.messageList {
+  margin-top: 1rem; /* Reduced spacing */
+  list-style: none;
+  padding: 0;
+  flex-grow: 1;
+  overflow-y: auto;
 }
 
-.pageButton:hover {
-  background: #eaeaea;
+.messageList::-webkit-scrollbar, .contactList::-webkit-scrollbar {
+  width: 8px;
 }
 
-.activePageButton {
+
+.messageList::-webkit-scrollbar-thumb, .contactList::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2); /* Add scrollbar for better UX */
+  border-radius: 4px;
+}
+
+.messageList::-webkit-scrollbar-track, .contactList::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.contactItem,
+.messageItem {
+  display: flex;
+  justify-content: flex-start; /* Align items to the left */
+  align-items: center;
+  gap: 1rem; /* Same gap for contact and message sections */
+  margin-bottom: 0.5rem; /* Consistent spacing between list items */
+}
+
+.contactItem div,
+.messageItem div {
+  display: flex;
+  flex-direction: column; /* Stack content (name/preview and role/time) */
+  gap: 0.2rem; /* Consistent gap between name and role, or preview and time */
+}
+
+/* Avatar Styles */
+.contactAvatar,
+.messageAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
   background-color: #8a0303;
-  color: #ffffff;
 }
 
-.pageArrow {
-  background: #f7f7f7;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  padding: 8px 12px;
-  cursor: pointer;
-  font-weight: bold;
+.contactName,
+.messageName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
 }
 
-.pageArrow:disabled {
-  background: #eaeaea;
-  color: #bbb;
-  cursor: not-allowed;
+.contactRole,
+.messagePreview {
+  font-size: 0.9rem;
+  color: #777;
+  margin: 0;
+}
+
+/* Message Icon Button */
+.contactAction {
+  background: none;
+  border: none;
+  color: #686565;
+  margin-left: auto;
+  font-size: 2rem;
+  transition: all 0.3s ease;
+}
+
+.contactAction:hover {
+  color: #d32f2f;
+}
+
+.messageTime {
+  font-size: 0.8rem;
+  color: #999;
+  margin-left: auto; /* Push time element to the far right */
+  flex-shrink: 0; /* Prevent shrinking of the time element */
+  white-space: nowrap; /* Ensure the time does not wrap to a new line */
 }

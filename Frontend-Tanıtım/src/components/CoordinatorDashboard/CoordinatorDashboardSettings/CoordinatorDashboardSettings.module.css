@@ -1,34 +1,57 @@
-/* Dashboard Container */
-.dashboardContainer {
-  width: 100%;
-  display: flex; /* Ensure flex layout */
-  height: 100vh;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-/* Main Content */
-.mainContent {
-  flex: 1;
+html, body {
+  height: 100%;
+  background-color: #f5f7fc;
+}
+
+#root {
+  height: 100%; /* Ensure React root fills the viewport */
   display: flex;
   flex-direction: column;
-  padding: 20px;
-  margin-left: 250px; /* Keeps the offset for the sidebar */
+}
+
+/* Main Dashboard Container */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  height: 100vh; /* Full viewport height */
+  margin: 0;
+  padding: 0;
+  background-color: #f5f7fc; /* Same background color throughout */
   box-sizing: border-box;
-  background-color: #f8f9fa;
-  overflow-y: auto;
-  width: calc(100% - 250px); /* Stretch to the full width minus sidebar */
+  overflow: hidden;
+}
+/* Main Content */
+.mainContent {
+  margin-left: 250px; /* Offset for the fixed sidebar */
+  margin-top: 0; /* Space below the fixed header */
+  padding: 20px; /* Consistent padding */
+  padding-top: 0; /* No extra padding on top */
+  flex-grow: 1; /* Ensure it takes up all remaining space */
+  background-color: #f5f7fc;
+  overflow-y: auto; /* Enable vertical scrolling only */
+  overflow-x: hidden; /* Prevent horizontal scrolling */
+  height: calc(100vh - 60px); /* Full height minus header (adjust header height as needed) */
+  box-sizing: border-box; /* Include padding and borders in dimensions */
+  width: calc(100vw - 250px); /* Adjust width to fit around sidebar */
+  max-width: 100%; /* Prevent exceeding available width */
 }
 
 /* Header */
 .header {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 20px;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  width: 100%; /* Take the full width of the main content */
-  max-width: none; /* Remove any maximum width constraints */
+  flex-direction: column; /* Separate title and controls into two rows */
+  padding-left: 30px;
+  padding-right: 20px;
+  padding-top: 0px;
+  padding-bottom: 0%;
+  background-color: #f5f7fc;
+  width: 100%;
   box-sizing: border-box;
 }
 
@@ -37,6 +60,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 0 0px; /* Add horizontal padding to align with the table edges */
 }
 
 .headerTitle {
@@ -62,8 +86,16 @@
   position: relative;
 }
 
+.iconButton svg {
+  color: #686565; /* Set icon color to dark red */
+}
+
+.iconButton:hover svg {
+  color: #686565; /* Darker red on hover */
+}
+
 .iconButton:hover {
-  background-color: #f8d7da;
+  background-color: #f8d7da; /* Light red background on hover */
 }
 
 .notificationDot {
@@ -75,7 +107,6 @@
   top: 4px;
   right: 4px;
 }
-
 
 .userAvatar {
   display: flex;
@@ -102,252 +133,17 @@
   color: #343a40;
 }
 
-
 .userRole {
   font-size: 12px;
   margin: 0;
   color: #6c757d;
 }
 
-/* Bottom Row */
-.headerBottomRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.actions {
-  display: flex;
-  gap: 10px; /* Increased gap for more space between buttons */
-  align-items: center;
-}
-
-/* Search Bar */
-.searchBar {
-  display: flex;
-  align-items: center;
-  background-color: #ffffff;
-  border: 1px solid #ddd;
-  border-radius: 12px;
-  padding: 10px;
-  width: 300px;
-  position: relative;
-}
-
-.searchIconButton {
-  background: none;
-  border: none;
-  position: absolute;
-  left: 10px;
-  top: 50%;
-  transform: translateY(-50%);
-  cursor: pointer;
-}
-
-
-.searchIcon {
-  color: #8a0303;
-  font-size: 16px;
-}
-
-.searchBar input {
-  border: none;
-  outline: none;
-  font-size: 14px;
-  padding-left: 35px;
-  flex: 1;
-}
-
-.searchBar input::placeholder {
-  color: #bbb;
-}
-
-.searchBar input:focus {
-  border-color: #8a0303; /* Highlight border on focus */
-}
-
-.dropdown {
-  display: inline-block;
-}
-
-.dropdownButton {
-  background-color: transparent;
-  color: #8a0303;
-  border: 1px solid #8a0303;
-  border-radius: 12px;
-  padding: 10px 20px;
-  font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.dropdownButton:hover {
-  background-color: #fbe8e8;
-}
-
-.dropdownArrow {
-  font-size: 12px;
-}
-
-.removeButton {
-  background-color: #8a0303;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.removeButton:hover {
-  background-color: #6c0101;
-}
-
-
-.addButton {
-  background-color: #8a0303;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 12px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.addButton:hover {
-  background-color: #6c0101;
-}
-
-/* Bottom Row */
-.headerBottomRow {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-/* Table Container */
-.tableContainer {
-  background: #ffffff;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: none;
-  box-sizing: border-box;
-  flex: 1;
-}
-
-/* Fair Applications Table */
-.fairApplicationsTable {
-  width: 100%;
-  border-collapse: collapse;
-  table-layout: auto;
-}
-
-.fairApplicationsTable th {
-  background: #f7f7f7;
-  font-weight: bold;
-  text-align: left;
-  padding: 12px;
-  color: #555555;
-}
-
-.fairApplicationsTable td {
-  padding: 12px;
-  border-bottom: 1px solid #ddd;
-}
-
-
-/* Contact Buttons */
-.contactButton {
-  background: #f8d7da;
-  color: #dc3545;
-  border: none;
-  border-radius: 50%;
-  padding: 8px;
-  margin-right: 5px;
-  cursor: pointer;
-}
-
-.contactButton:last-child {
-  margin-right: 0;
-}
-
-/* Checkboxes */
-.checkbox {
-  width: 18px;
-  height: 18px;
-  accent-color: #8a0303;
-  cursor: pointer;
-}
-
-.dropdownMenu {
-  position: absolute;
-  top: 30px;
-  right: 0;
-  background-color: #ffffff;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-  border-radius: 8px;
-  padding: 10px;
-  z-index: 1000;
-}  
-
-.dropdownMenuItem {
-  background: none;
-  border: none;
-  color: #8a0303;
-  font-size: 14px;
-  font-weight: bold;
-  text-align: left;
-  padding: 8px 12px;
-  width: 100%;
-  cursor: pointer;
-}
-
-.dropdownMenuItem:hover {
-  background-color: #fbe8e8;
-  border-radius: 8px;
-}
-
-/* Pagination */
-.pagination {
-  margin-top: 20px;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.pageButton {
-  background: #f7f7f7;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  padding: 8px 12px;
-  margin: 0 5px;
-  cursor: pointer;
-}
-
-.pageButton:hover {
-  background: #eaeaea;
-}
-
-.activePageButton {
-  background-color: #8a0303;
-  color: #ffffff;
-}
-
-.pageArrow {
-  background: #f7f7f7;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  padding: 8px 12px;
-  cursor: pointer;
-  font-weight: bold;
-}
-
-.pageArrow:disabled {
-  background: #eaeaea;
-  color: #bbb;
-  cursor: not-allowed;
+/* Settings Container */
+.settingsContainer {
+  background-color: #ffffff; /* White background */
+  padding: 20px 40px; /* Add left and right padding */
+  border-radius: 12px; /* Rounded corners for the container */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+  margin-top: 30px; /* Add spacing from the header or previous elements */
 }
