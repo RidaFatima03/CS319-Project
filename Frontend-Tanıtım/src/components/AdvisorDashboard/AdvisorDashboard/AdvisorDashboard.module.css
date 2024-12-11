@@ -1,19 +1,19 @@
-/* Main Dashboard Container */
 .dashboard {
-  display: flex;
+  display: flex; /* Horizontal layout */
+  flex-direction: row; /* Ensures mainContent and sidebars are aligned horizontally */
   height: 100vh; /* Full viewport height */
-  width: 100%;
+  width: 100vw; /* Ensure full viewport width */
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  overflow: hidden; /* Prevent any overflow outside of the viewport */
+  overflow: hidden; /* Prevent scrollbars from overflowing */
 }
-
 
 /* Main Content */
 .mainContent {
   margin-left: 250px; /* Offset for the fixed sidebar */
   padding: 20px 40px;
+  width: calc(100% - 250px); /* Adjust for the sidebar */
   flex: 1; /* Take up the remaining width */
   background-color: #f8f9fa;
   overflow-y: auto; /* Enable vertical scrolling for content if needed */
@@ -27,12 +27,13 @@
   font-weight: bold;
   margin-bottom: 20px;
   color: #333333;
+  padding-top: 10px;
 }
 /* Info Cards Container */
 .infoCardsContainer {
   display: flex;
   justify-content: space-between;
-  gap: 15px;
+  gap: 100px;
   margin: 20px 0;
   background-color: #ffffff; /* Box background */
   padding: 20px; /* Inner padding for spacing */
@@ -87,178 +88,10 @@
                 font-size: 14px;
                 color: #7f8c8d;
               }
-/* Graph Container */
-.graphContainer {
-  background-color: #ffffff; /* White background */
-  border-radius: 12px; /* Rounded corners */
-  margin: 20px 0; /* Spacing around the graph */
-  width: 100%; /* Full width of the content area */
-  max-width: 800px; /* Limit max width */
-}
-
-              /* Graph Header */
-              .graphHeader {
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                margin-bottom: 15px;
-              }
-
-              .graphHeader h2 {
-                font-size: 18px;
-                font-weight: bold;
-                margin: 0;
-                color: #374151; /* Navy */
-              }
-
-              .graphHeader p {
-                margin: 0;
-                font-size: 14px;
-                color: #6b7280; /* Neutral gray for text */
-              }
-
-              .tourStats {
-                text-align: right;
-                display: flex;
-                gap: 16px;
-              }
-
-              .tourStats span {
-                font-weight: bold;
-                font-size: 14px;
-              }
-
-              .tourStats .scheduled-dot {
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                background-color: #f59e0b;
-              }
-
-              .tourStats .completed-dot {
-                width: 12px;
-                height: 12px;
-                border-radius: 50%;
-                background-color: #ef4444;
-              }
-
-          
-/* Wrapper for Calendar */
-.calendarWrapper {
-  margin-bottom: 20px; /* Add spacing below the calendar block */
-  flex: 1; /* Take equal space */
-}
-/* Title for Calendar */
-.calendarTitle {
-  font-size: 18px;
-  font-weight: bold;
-  color: #374151;
-  margin-bottom: 10px; /* Spacing below the title */
-  text-align: center; /* Align title to the center */
-}
-/* Wrapper for Pie Chart */
-.pieChartWrapper {
-  margin-bottom: 20px;
-  flex: 1; /* Take equal space */
-}
-
-/* Title for Pie Chart */
-.chartTitle {
-  font-size: 18px;
-  font-weight: bold;
-  color: #374151;
-  margin-bottom: 10px; /* Spacing below the title */
-  text-align: center; /* Align title to the center */
-}
-
-/* Calendar and Pie Chart Containers */
-.calendarContainer,
-.pieChartContainer {
-  flex: 1; /* Equal width */
-  background-color: #ffffff;
-  border-radius: 12px;
-  padding: 15px; /* Adjust padding to reduce height */
-  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.1); /* Subtle shadow */
-  display: flex; /* Enable flex for centering */
-  flex-direction: column; /* Stack content vertically */
-  justify-content: center; /* Center vertically */
-  align-items: center; /* Center horizontally */
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-/* Hover Effect */
-.calendarContainer:hover,
-.pieChartContainer:hover {
-  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.2);
-  transform: translateY(-5px);
-}
-
-/* Flex Container for Calendar and Pie Chart */
-.calendarAndPieContainer {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px; /* Adjust spacing between the two components */
-  width: 100%;
-  align-items: flex-start; /* Ensures alignment for the titles */
-}
-
-/* Calendar and Pie Chart Wrappers */
-.calendarWrapper,
-.pieChartWrapper {
-  width: calc(50% - 10px); /* Make them equal width */
-  display: flex;
-  flex-direction: column; /* Stack title and container vertically */
-  align-items: center; /* Center content horizontally */
-}
-
-/* Material UI Overrides */
-.MuiDayPicker {
-  padding-top: 0; /* Remove extra padding */
-}
-
-/* Material UI DayPicker Overrides */
-.MuiPickersDay-root {
-  border-radius: 50%; /* Circular day shapes */
-}
-
-/* Selected Day */
-.MuiPickersDay-root.Mui-selected {
-  background-color: #343a40; /* Dark gray */
-  color: #ffffff;
-}
-
-/* Hover Effect for Non-Selected Days */
-.MuiPickersDay-root:not(.Mui-selected):not(.Mui-disabled):hover {
-  background-color: #e9ecef; /* Light gray hover */
-}
-
-/* Days Outside Current Month */
-.MuiPickersDay-root.MuiDayPicker-dayOutsideMonth {
-  color: #d3d3d3; /* Gray for out-of-month days */
-}
-
-/* Custom Event Colors */
-.MuiPickersDay-root.tour {
-  background-color: #8a0303; /* Red for tours */
-  color: #ffffff;
-}
-
-.MuiPickersDay-root.fair {
-  background-color: #4267B2; /* Blue for fairs */
-  color: #ffffff;
-}
-
-/* Calendar Day Labels (e.g., Sun, Mon, etc.) */
-.calendarDayLabel {
-  font-size: 12px;
-  font-weight: bold;
-  color: #6c757d;
-  text-align: center;
-}
 
 /* Container for the table section */
 .tableContainer {
-  margin-top: 10px; /* Reduced spacing from the above sections */
+  margin-top: 30px; /* Reduced spacing from the above sections */
   background-color: transparent; /* Make container background consistent with layout */
 }
 
@@ -297,8 +130,9 @@
 
 /* Right Sidebar */
 .rightSidebar {
-  padding: 20px; /* Padding on all sides */
-  padding-bottom: 0; /* Remove padding at the bottom */
+  padding: 30px; /* General padding for all sides */
+  padding-left: 20px;
+  padding-bottom: 40px; /* Ensure extra space at the bottom */
   background-color: #ffffff;
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
@@ -524,7 +358,23 @@
   text-align: center;
   cursor: pointer;
   margin-top: 10px;
-  margin-bottom: 20px; /* Add spacing at the bottom to prevent overlap */
+  margin-bottom: 20px; /* Extra spacing below the button */
+}
+
+/* View All Button */
+.viewAllButtonLast {
+  display: block;
+  width: 100%;
+  background: #8a0303;
+  color: #ffffff;
+  border: none;
+  padding: 10px;
+  border-radius: 12px;
+  font-weight: bold;
+  text-align: center;
+  cursor: pointer;
+  margin-top: auto; /* Push button to the bottom */
+  margin-bottom: 0px; /* Add spacing below the button */
 }
 
 .viewAllButton:hover {

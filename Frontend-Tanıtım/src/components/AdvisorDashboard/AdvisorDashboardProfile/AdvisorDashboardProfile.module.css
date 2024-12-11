@@ -1,0 +1,265 @@
+/* M/* Main Dashboard Container */
+.dashboardContainer {
+  display: flex;
+  height: 100vh; /* Full viewport height */
+  flex-direction: column; /* Stack header and main content */
+  overflow: hidden;
+}
+
+/* Main Content */
+.mainContent {
+  display: flex;
+  margin-left: 250px; /* Offset for the fixed sidebar */
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 0px;
+  background-color: #f5f7fc;
+  overflow-y: auto; /* Enable vertical scrolling */
+  width: calc(100vw - 250px); /* Slightly reduce width */
+}
+
+/* General Container */
+.profileContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2rem;
+  background-color: #f5f7fc;
+}
+
+/* Profile Header Section */
+.profileHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 16px; /* Rounded corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  position: relative; /* For layered content like avatar */
+  overflow: hidden; /* Ensure child elements don't spill out */
+}
+
+/* Background circles */
+.profileHeader::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 250px;
+  height: 200px;
+  background-color: #0066cc; /* Blue circle */
+  border-radius: 50%;
+  transform: translate(50%, -50%);
+  z-index: 0;
+}
+
+.profileHeader::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 300px;
+  height: 300px;
+  background-color: #d32f2f; /* Red circle */
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  z-index: 0;
+}
+
+/* Avatar */
+.profileAvatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: #d32f2f;
+  position: relative;
+  z-index: 1; /* Bring above background circles */
+  border: 4px solid #fff; /* White border around the avatar */
+}
+
+/* Profile Details */
+.profileDetails {
+  flex: 1;
+  margin-left: 1.5rem;
+  z-index: 1; /* Ensure it's above the background */
+  color: #333;
+}
+
+.profileName {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333366; /* Dark blue color */
+}
+
+.profileRole {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #777;
+  margin-bottom: 0.5rem;
+}
+
+.profileLocation {
+  font-size: 1rem;
+  color: #999;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.profileContact {
+  z-index: 1; /* Bring contact details above background */
+  text-align: right;
+}
+
+.profileContactItem {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 1rem;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 1rem;
+  margin-right: 60px;
+}
+
+.profileContactItem svg {
+  color: #d32f2f; /* Red for icons */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .profileHeader {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.5rem;
+  }
+
+  .profileDetails {
+    margin-left: 0;
+    margin-top: 1rem;
+  }
+
+  .profileContact {
+    text-align: center;
+    margin-top: 1rem;
+  }
+}
+
+/* Contacts and Messages Section */
+.contactAndMessages {
+  display: flex;
+  gap: 2rem;
+  flex-grow: 1; /* Take remaining vertical space */
+}
+
+/* Contacts and Messages Equal Distribution */
+.contacts,
+.messages {
+  flex: 1; /* Take equal width as messages */
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  height: 100%; /* Set a fixed height */
+  overflow: hidden; /* Prevent the container from growing */
+}
+
+.contactSearch,
+.messageSearch {
+  margin-top: 0.5rem;
+}
+
+/* Contacts Section */
+.contactsHeader, 
+.messagesHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.contactList, 
+.messageList {
+  margin-top: 1rem; /* Reduced spacing */
+  list-style: none;
+  padding: 0;
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.messageList::-webkit-scrollbar, .contactList::-webkit-scrollbar {
+  width: 8px;
+}
+
+
+.messageList::-webkit-scrollbar-thumb, .contactList::-webkit-scrollbar-thumb {
+  background-color: rgba(0, 0, 0, 0.2); /* Add scrollbar for better UX */
+  border-radius: 4px;
+}
+
+.messageList::-webkit-scrollbar-track, .contactList::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+.contactItem,
+.messageItem {
+  display: flex;
+  justify-content: flex-start; /* Align items to the left */
+  align-items: center;
+  gap: 1rem; /* Same gap for contact and message sections */
+  margin-bottom: 0.5rem; /* Consistent spacing between list items */
+}
+
+.contactItem div,
+.messageItem div {
+  display: flex;
+  flex-direction: column; /* Stack content (name/preview and role/time) */
+  gap: 0.2rem; /* Consistent gap between name and role, or preview and time */
+}
+
+/* Avatar Styles */
+.contactAvatar,
+.messageAvatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #8a0303;
+}
+
+.contactName,
+.messageName {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #333;
+  margin: 0;
+}
+
+.contactRole,
+.messagePreview {
+  font-size: 0.9rem;
+  color: #777;
+  margin: 0;
+}
+
+/* Message Icon Button */
+.contactAction {
+  background: none;
+  border: none;
+  color: #686565;
+  margin-left: auto;
+  font-size: 2rem;
+  transition: all 0.3s ease;
+}
+
+.contactAction:hover {
+  color: #d32f2f;
+}
+
+.messageTime {
+  font-size: 0.8rem;
+  color: #999;
+  margin-left: auto; /* Push time element to the far right */
+  flex-shrink: 0; /* Prevent shrinking of the time element */
+  white-space: nowrap; /* Ensure the time does not wrap to a new line */
+}
