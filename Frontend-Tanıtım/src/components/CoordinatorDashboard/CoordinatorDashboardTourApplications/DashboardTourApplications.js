@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import Sidebar from '../CoordinatorDashboardCommon/Sidebar';
 import Header from './Header';
 import TourApplicationsTable from './TourApplicationsTable'; // Correct component import
-import { tourApplicationsRows } from './TourApplicationsTable'; // Import data
+import { tourApplicationsRows } from './TourApplicationsTable'; // Import dataset
 import styles from './CoordinatorDashboardTourApplications.module.css';
 
 const DashboardTourApplications = () => {
@@ -23,10 +23,13 @@ const DashboardTourApplications = () => {
       {/* Main Content */}
       <div className={styles.mainContent}>
         {/* Header */}
-        <Header title="Tour Applications" onSearchSelection={handleSearchSelection} />
+        <Header
+          title="Tour Applications"
+          onSearchSelection={handleSearchSelection}
+        />
 
         {/* Tour Applications Table */}
-        <TourApplicationsTable rows={filteredRows} /> {/* Capitalized component name */}
+        <TourApplicationsTable rows={filteredRows} /> {/* Render rows dynamically */}
       </div>
     </div>
   );
