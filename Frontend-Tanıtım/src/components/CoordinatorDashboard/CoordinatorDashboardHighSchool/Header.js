@@ -99,6 +99,8 @@ const Header = ({ title, onSearchSelection , deleteSelectedHighschools, rows}) =
           )}
         />
 
+        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+
         <Button
           variant="outlined"
           startIcon={<DeleteIcon />}
@@ -114,6 +116,24 @@ const Header = ({ title, onSearchSelection , deleteSelectedHighschools, rows}) =
         >
           Remove Selected
         </Button>
+        {/* Add New High School Button */}
+        <Button
+        component={NavLink}
+  to="/coordinatordashboardhighschooladdhighschool"
+          variant="contained"
+          sx={{
+            backgroundColor: '#8a0303',
+            color: '#fff',
+            marginLeft: '8px', /* Space between buttons */
+            '&:hover': {
+              backgroundColor: '#6c0101',
+            },
+          }}
+        >
+          + Add New High School
+        </Button>
+
+        </div>
       </div>
       {/* Confirmation Popup */}
       <Dialog open={isPopupOpen} onClose={handleClosePopup}>
